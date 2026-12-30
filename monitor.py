@@ -674,7 +674,9 @@ def run_spend():
     for source, by_id in data.items():
         for ident, series in sorted(by_id.items()):
             sev, spent, baseline, mul = evaluate(series, start, target)
-            print(f"{source} {ident}: {target} €{spent:.2f}, 7d avg €{baseline:.2f}, x{mul:.1f} -> {sev}")
+            # Public repo: the run log shows only the verdict, never amounts.
+            # Amounts go to ntfy (private) when there is an alert.
+            print(f"{source} {ident}: {target} -> {sev}")
             if sev != "green":
                 alerts.append((sev, f"{source} {ident}: €{spent:.2f} on {target} "
                                     f"(7-day avg €{baseline:.2f}, x{mul:.1f})"))
